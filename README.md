@@ -138,7 +138,7 @@ Note: Executing the code saves the screenshot.
 Oxylabs’ [Web Unblocker](https://oxylabs.io/products/web-unblocker?utm_source=github&utm_medium=referral&utm_content=playwright-captcha&groupid=877) employs AI techniques to help you access publicly available information behind the CAPTCHA. You just need to send a simple query and Web Unblocker will automatically choose the fastest CAPTCHA proxy, attach all essential headers, and return the response HTML bypassing any anti-bots of the target websites.
 
 ### 1. Create an account
-To use Web Unblocker, you'll need an active subscription. You can either get a paid plan or a 7-day free trial [here](https://dashboard.oxylabs.io/). 
+To use Web Unblocker, you'll need an active subscription. You can get a paid plan [here](https://dashboard.oxylabs.io/). To evaluate our products before purchasing, you may request a free trial by submitting an inquiry. Free trials are subject to approval and involve no upfront commitment. 
 
 ### 2. Create API key
 After successfully creating your account, you can set your API key username and password from the dashboard. These API key credentials will be used later in the code.
