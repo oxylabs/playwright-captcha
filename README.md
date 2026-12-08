@@ -1,4 +1,4 @@
-# How to Bypass CAPTCHA With Playwright
+# How to Handle CAPTCHA With Playwright
 
 [![Oxylabs promo code](https://raw.githubusercontent.com/oxylabs/product-integrations/refs/heads/master/Affiliate-Universal-1090x275.png)](https://oxylabs.io/pages/gitoxy?utm_source=github&utm_medium=referral&utm_content=playwright-captcha&utm_campaign=banner&groupid=877)
 
@@ -10,15 +10,15 @@
   <a href="https://www.youtube.com/@oxylabs"><img src="https://img.shields.io/badge/%E2%96%B6%EF%B8%8F_YouTube-FF0000?style=for-the-badge" alt="YouTube"></a>
 </p>
 
-This step-by-step tutorial demonstrates how to use Playwright to bypass CAPTCHA challenges using Python. The tutorial will also discuss the perks of using Oxylabs’ Web Unblocker instead of the `playwright-stealth` library. 
+This step-by-step tutorial demonstrates how to use Playwright to handle CAPTCHA challenges using Python. The tutorial will also discuss the perks of using Oxylabs’ Web Unblocker instead of the `playwright-stealth` library. 
 
   * [1. Install dependencies](#1-install-dependencies)
   * [2. Import modules](#2-import-modules)
   * [3. Create a headless browser instance](#3-create-a-headless-browser-instance)
-  * [4. Apply the stealth settings](#4-apply-the-stealth-settings)
+  * [4. Apply the playwright-stealth settings](#4-apply-the-playwright-stealth-settings)
   * [6. Take a screenshot](#6-take-a-screenshot)
   * [7. Execute and test](#7-execute-and-test)
-- [Bypass CAPTCHA with Web Unblocker](#bypass-captcha-with-web-unblocker)
+- [Handle CAPTCHA with Web Unblocker](#handle-captcha-with-web-unblocker)
   * [1. Create an account](#1-create-an-account)
   * [2. Create API key](#2-create-api-key)
   * [3. Install the requests module](#3-install-the-requests-module)
@@ -28,7 +28,7 @@ This step-by-step tutorial demonstrates how to use Playwright to bypass CAPTCHA 
   * [8. Execute and check](#8-execute-and-check)
 
 ### 1. Install dependencies
-Install the Playwright library and the stealth package.
+Install the Playwright library and the `playwright-stealth` package.
 
 ```pip install playwright playwright-stealth```
 
@@ -55,11 +55,11 @@ def capture_screenshot():
         page = context.new_page()
 ```
 
-### 4. Apply the stealth settings
-After creating the browser context, enable Playwright CAPTCHA bypasses by applying the stealth settings to the page using the `playwright-stealth` package. Stealth settings help in reducing the chances of automated access detection by hiding the browsers’ automated behavior.
+### 4. Apply the playwright-stealth settings
+After creating the browser context, apply the `playwright-stealth` settings to the page. These settings align the headless browser with a standard browser environment, so fewer requests are challenged.
 
 ```
-        # Apply the stealth settings
+        # Apply the playwright-stealth settings
         stealth_sync(page)
 ```
 
@@ -109,7 +109,7 @@ def capture_screenshot():
         context = browser.new_context()
         page = context.new_page()
 
-        # Apply the stealth settings
+        # Apply the playwright-stealth settings
         stealth_sync(page)
 
         # Navigate to the website
@@ -133,9 +133,9 @@ capture_screenshot()
 
 Note: Executing the code saves the screenshot.
 
-## Bypass CAPTCHA with Web Unblocker
+## Handle CAPTCHA with Web Unblocker
 
-Oxylabs’ [Web Unblocker](https://oxylabs.io/products/web-unblocker?utm_source=github&utm_medium=referral&utm_content=playwright-captcha&groupid=877) employs AI techniques to help you access publicly available information behind the CAPTCHA. You just need to send a simple query and Web Unblocker will automatically choose the fastest CAPTCHA proxy, attach all essential headers, and return the response HTML bypassing any anti-bots of the target websites.
+Oxylabs’ [Web Unblocker](https://oxylabs.io/products/web-unblocker?utm_source=github&utm_medium=referral&utm_content=playwright-captcha&groupid=877) employs AI techniques to help you access publicly available information behind the CAPTCHA. You just need to send a simple query and Web Unblocker will automatically choose the fastest CAPTCHA proxy, attach all essential headers, and return the response HTML from target websites that run anti-bot systems.
 
 ### 1. Create an account
 To use Web Unblocker, you'll need an active subscription. You can get a paid plan [here](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=playwright-captcha&groupid=877). To evaluate our products before purchasing, you may request a free trial by submitting an inquiry. Free trials are subject to approval and involve no upfront commitment. 
@@ -192,7 +192,7 @@ with open("result.html", "w") as f:
 ```
 
 ### 8. Execute and check
-Execute the code and test the output. If the output HTML  file has actual page contents, the script successfully bypassed the CAPTCHA. Here is what our complete code looks like.
+Execute the code and test the output. If the output HTML  file has actual page contents, the script successfully handled the CAPTCHA. Here is what our complete code looks like.
 
 ```
 # Import the modules
