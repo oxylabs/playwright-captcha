@@ -12,6 +12,7 @@
 
 This step-by-step tutorial demonstrates how to use Playwright to handle CAPTCHA challenges using Python. The tutorial will also discuss the perks of using Oxylabs’ Web Unblocker instead of the `playwright-stealth` library. 
 
+- [What is CAPTCHA handling with Playwright?](#what-is-captcha-handling-with-playwright)
   * [1. Install dependencies](#1-install-dependencies)
   * [2. Import modules](#2-import-modules)
   * [3. Create a headless browser instance](#3-create-a-headless-browser-instance)
@@ -26,6 +27,24 @@ This step-by-step tutorial demonstrates how to use Playwright to handle CAPTCHA 
   * [6. Make a request](#6-make-a-request)
   * [7. Save the response](#7-save-the-response)
   * [8. Execute and check](#8-execute-and-check)
+- [Practical use cases](#practical-use-cases)
+- [Why choose Oxylabs?](#why-choose-oxylabs)
+- [FAQ](#faq)
+- [Learn more](#learn-more)
+- [Contacts](#contacts)
+
+## What is CAPTCHA handling with Playwright?
+
+[Playwright](https://playwright.dev/) drives a real browser from code. CAPTCHA handling in
+this context means reducing how often a challenge is served in the first place — by presenting a
+browser environment that looks like an ordinary one — and having a route that still works when a
+challenge does appear.
+
+This guide covers both. The first half uses the `playwright-stealth` package to configure
+browser parameters that would otherwise mark the session as automated. The second half uses
+[Oxylabs' Web Unblocker](https://oxylabs.io/products/web-unblocker?utm_source=github&utm_medium=referral&utm_content=playwright-captcha&groupid=877), where request handling is managed by the service and your
+script simply asks for a URL. Neither approach solves a CAPTCHA that is presented to a human
+user; the aim is reliable access to public pages.
 
 ### 1. Install dependencies
 Install the Playwright library and the `playwright-stealth` package.
@@ -138,7 +157,7 @@ Note: Executing the code saves the screenshot.
 Oxylabs’ [Web Unblocker](https://oxylabs.io/products/web-unblocker?utm_source=github&utm_medium=referral&utm_content=playwright-captcha&groupid=877) employs AI techniques to help you access publicly available information behind the CAPTCHA. You just need to send a simple query and Web Unblocker will automatically choose the fastest CAPTCHA proxy, attach all essential headers, and return the response HTML from target websites that run anti-bot systems.
 
 ### 1. Create an account
-To use Web Unblocker, you'll need an active subscription. You can get a paid plan [here](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=playwright-captcha&groupid=877). To evaluate our products before purchasing, you may request a free trial by submitting an inquiry. Free trials are subject to approval and involve no upfront commitment. 
+To use Web Unblocker, you'll need an active subscription. You can get a paid plan [here](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=playwright-captcha&groupid=877).
 
 ### 2. Create API key
 After successfully creating your account, you can set your API key username and password from the dashboard. These API key credentials will be used later in the code.
@@ -225,3 +244,54 @@ with open("result.html", "w") as f:
 ```
 
 And that's it! For a more detailed tutorial with images, you can check out this [article](https://oxylabs.io/blog/playwright-bypass-captcha?utm_source=github&utm_medium=referral&utm_content=playwright-captcha&groupid=877). 
+
+## Practical use cases
+
+| Use case | What it covers |
+| --- | --- |
+| Rendered page collection | Pages that only assemble their content once JavaScript has run |
+| Screenshot capture | A visual record of what the page returned, which is how the examples verify the result |
+| Browser parameter configuration | The `playwright-stealth` settings, and what each one changes about the browser profile |
+| Managed request handling | Web Unblocker as an alternative, where CAPTCHA handling is the service's job rather than your script's |
+| Dynamic site access | JavaScript rendering performed for you, so the response is the finished page |
+| Comparing the two approaches | The same target fetched both ways, so the trade-off is visible rather than argued |
+
+## Why choose Oxylabs?
+
+- **Access handled for you:** JavaScript rendering, proxy rotation and traffic challenges are the service's problem, not your code's.
+- **Built for scale:** the same infrastructure behind millions of daily requests, with a 195+ country proxy pool underneath.
+- **Output you can use:** Markdown, HTML, structured JSON or a screenshot, chosen per request.
+- **Pay for results, not attempts:** you are charged for successfully delivered results — see [pricing](https://oxylabs.io/products/web-unblocker/pricing?utm_source=github&utm_medium=referral&utm_content=playwright-captcha&groupid=877).
+- **Support around the clock:** 24/7 support, trusted by 15,000+ clients globally.
+
+To evaluate our products before purchasing, you may request a free trial by submitting an inquiry. Free trials are subject to approval and involve no upfront commitment.
+
+## FAQ
+
+### Does `playwright-stealth` stop CAPTCHAs entirely?
+
+No. It configures browser parameters that commonly differ between an automated and an ordinary browser session. That reduces how often a challenge is served, but it is not a guarantee, which is why the second half of this guide shows a managed alternative.
+
+### What does Web Unblocker do differently?
+
+It moves request handling out of your script: proxy selection, browser parameters, JavaScript rendering and retries are the service's responsibility, and you receive the finished HTML. See the [Web Unblocker documentation](https://developers.oxylabs.io/products/web-unblocker?utm_source=github&utm_medium=referral&utm_content=playwright-captcha&groupid=877).
+
+### Do I need `verify=False` in the requests example?
+
+Web Unblocker terminates TLS, so the certificate it presents is its own. The example disables verification for simplicity; in production, install the Oxylabs certificate and leave verification on.
+
+### Can I use the sync and async Playwright APIs interchangeably here?
+
+Yes. The examples use the synchronous API for a linear read, but the same calls exist on the async API if your program already runs an event loop.
+
+## Learn more
+
+- [Web Unblocker](https://oxylabs.io/products/web-unblocker?utm_source=github&utm_medium=referral&utm_content=playwright-captcha&groupid=877) and its [documentation](https://developers.oxylabs.io/products/web-unblocker?utm_source=github&utm_medium=referral&utm_content=playwright-captcha&groupid=877)
+- [Handling CAPTCHA with Selenium](https://github.com/oxylabs/selenium-handle-captcha) — the same guide for Selenium and Python
+- [Playwright web scraping](https://github.com/oxylabs/playwright-web-scraping)
+- [Pricing](https://oxylabs.io/products/web-unblocker/pricing?utm_source=github&utm_medium=referral&utm_content=playwright-captcha&groupid=877)
+- [Oxylabs documentation](https://developers.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=playwright-captcha&groupid=877)
+
+## Contacts
+
+If you have questions or need support, reach out at [support@oxylabs.io](mailto:support@oxylabs.io), through live chat on the [Oxylabs Dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=playwright-captcha&groupid=877), or join our [Discord community](https://discord.gg/Pds3gBmKMH). You can also watch on [YouTube](https://www.youtube.com/@oxylabs) and follow Oxylabs on [GitHub](https://github.com/oxylabs). For enterprise inquiries, contact your dedicated account manager.
